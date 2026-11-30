@@ -1,3 +1,4 @@
+
 name: Construire FiiFii IA
 
 on:
@@ -12,7 +13,7 @@ jobs:
     runs-on: ubuntu-22.04
 
     steps:
-      - name: Récupérer le projet
+      - name: Recuperer le projet
         uses: actions/checkout@v4
 
       - name: Installer Java 17
@@ -27,7 +28,9 @@ jobs:
           gradle-version: '8.11.1'
 
       - name: Installer Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
 
       - name: Installer Android 35
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
